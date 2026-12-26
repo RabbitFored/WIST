@@ -1,0 +1,29 @@
+[package]
+name = "wist-os"
+version = "0.3.1"
+edition = "2021"
+resolver = "2"
+rust-version = "1.82"
+description = "W.I.S.T. OS P0.1-Rust — Foundation and Hardware Diagnostics for ESP32-S3"
+license = "MPL-2.0"
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+
+[profile.dev]
+debug = true
+opt-level = "z"
+
+[features]
+default = ["std"]
+std = []
+
+[dependencies]
+esp-idf-sys = { version = "=0.38.1", features = ["binstart"] }
+esp-idf-hal = { version = "=0.47.0" }
+esp-idf-svc = { version = "=0.53.0" }
+libc = { version = "=0.2.189", default-features = false }
+
+[build-dependencies]
+embuild = { version = "=0.33.7" }

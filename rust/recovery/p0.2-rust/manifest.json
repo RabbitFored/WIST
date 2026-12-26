@@ -1,0 +1,12 @@
+{
+  "milestone": "WIST OS P0.2-Rust",
+  "bundle_id": "9a6c2141d33fb002a0a02846838b06675eb0df256a3dfb3e4304623f8f3ea033",
+  "deployment_request": "d8f60ee1-7a03-4026-9094-92e5bfda9841",
+  "soak_test": "297/297 heartbeats (#1908-#2204, uptime 1924s-2223s, latest 4174s, delta=0, 0 errors/resets)",
+  "known_issue": "All 6 CLI commands failed with SerialTimeoutException: Write timeout (write_complete=false, bytes_received=0). Firmware used default polling USB-Serial/JTAG VFS without usb_serial_jtag_driver_install().",
+  "images": [
+    {"offset": 0,     "file": "bootloader.bin", "size": 20480,  "sha256": "fb1b061f573c97e97f7b23116cd47576dd48e49aeb2bc98e7065183affe04ecd"},
+    {"offset": 32768, "file": "partitions.bin", "size": 3072,   "sha256": "431cc11c14adfb428e5045275b375355627eb96245a15eceb47b96a8a1ebe932"},
+    {"offset": 65536, "file": "firmware.bin",   "size": 428544, "sha256": "01cd98461e6993a0cc0f44fd3c7b9746d00814a932bda2b102702c5aa903e493"}
+  ]
+}

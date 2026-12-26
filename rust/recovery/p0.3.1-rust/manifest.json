@@ -1,0 +1,69 @@
+{
+  "milestone": "P0.3.1-Rust",
+  "version": "0.3.1",
+  "archived_utc": "2026-12-26T11:42:34Z",
+  "bundle_id": "291c89af6b1d624d21b627ecd8b70ac8d84bd5f7970a29ed9fae71397367fb5c",
+  "deployment_id": "1bdd1d81-d5c1-4bb3-924c-228bc4df741b",
+  "readback_verified": true,
+  "visual_verified": true,
+  "stability_verified": true,
+  "flash_header_policy": "keep",
+  "images": [
+    {
+      "file": "bootloader.bin",
+      "offset": 0,
+      "offset_hex": "0x0",
+      "size": 20480,
+      "sha256": "fb1b061f573c97e97f7b23116cd47576dd48e49aeb2bc98e7065183affe04ecd"
+    },
+    {
+      "file": "partitions.bin",
+      "offset": 32768,
+      "offset_hex": "0x8000",
+      "size": 3072,
+      "sha256": "431cc11c14adfb428e5045275b375355627eb96245a15eceb47b96a8a1ebe932"
+    },
+    {
+      "file": "firmware.bin",
+      "offset": 65536,
+      "offset_hex": "0x10000",
+      "size": 497296,
+      "sha256": "3ece9f129c1190069db111bf1a6d9896e63776ab28ab399db3f8707fe8540cdc"
+    }
+  ],
+  "acceptance": {
+    "soak_300s": {
+      "heartbeats": "300/300",
+      "summaries": "5/5",
+      "drift": 0,
+      "errors": 0,
+      "heap_delta": 0,
+      "internal_delta": 0,
+      "psram_delta": 0
+    },
+    "cli_before": {
+      "passed": "6/6",
+      "usb_tx_written": 35383,
+      "short": 0,
+      "fail": 0,
+      "drop_lines": 0,
+      "main_hwm_bytes": 4468
+    },
+    "disconnect_reconnect_15s": {
+      "passed": true,
+      "before_last_hb": 354,
+      "before_last_uptime_s": 355,
+      "after_first_hb": 370,
+      "after_first_uptime_s": 371,
+      "reset": false
+    },
+    "cli_after": {
+      "passed": "6/6",
+      "usb_tx_written": 45195,
+      "short": 0,
+      "fail": 0,
+      "drop_lines": 0,
+      "main_hwm_bytes": 4468
+    }
+  }
+}

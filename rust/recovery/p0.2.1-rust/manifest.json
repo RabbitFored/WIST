@@ -1,0 +1,14 @@
+{
+  "milestone": "WIST OS P0.2.1-Rust",
+  "bundle_id": "8ee63dd07cb1b3097b9c3f752149b0be6e6cf0e04e40199ca3945983ced93c4b",
+  "deployment_request": "1e151c60-710a-4bc9-b9f5-c6173a413e25",
+  "backup": "1798280363306812600-8ee63dd07cb1b3097b9c3f752149b0be6e6cf0e04e40199ca3945983ced93c4b",
+  "hardware_verified": true,
+  "soak_test": "300/300 heartbeats (#122-#421, uptime 123s-422s, 0 drift jumps, 5/5 summaries, delta=0, 0 errors/resets)",
+  "cli_test": "6/6 commands passed (help, info, mem, psram, i2c, diag) with write_complete=true and @WIST CMD BEGIN/END framing",
+  "images": [
+    {"offset": 0,     "file": "bootloader.bin", "size": 20480,  "sha256": "d4682c0ca9abb09279896e7b7d6655063f920801af1df0539119dafd89d25586"},
+    {"offset": 32768, "file": "partitions.bin", "size": 3072,   "sha256": "431cc11c14adfb428e5045275b375355627eb96245a15eceb47b96a8a1ebe932"},
+    {"offset": 65536, "file": "firmware.bin",   "size": 439664, "sha256": "b0667968da1f22283ab58e50eaf31cb8cd3239b4629a9ca1ded95f8f2b6adc01"}
+  ]
+}

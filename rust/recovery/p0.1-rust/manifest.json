@@ -1,0 +1,11 @@
+{
+  "milestone": "WIST OS P0.1-Rust",
+  "bundle_id": "643e771183c03676e853c09396c1e25e6d7f121b25c2be783c9f5bd248f962e3",
+  "deployment_request": "a4073ab1-f406-4998-86f4-6b34b6080090",
+  "soak_test": "300/300 heartbeats (#666-#965, uptime 668s-967s, delta=0, 0 errors)",
+  "images": [
+    {"offset": 0,     "file": "bootloader.bin", "size": 20480,  "sha256": "fb1b061f573c97e97f7b23116cd47576dd48e49aeb2bc98e7065183affe04ecd"},
+    {"offset": 32768, "file": "partitions.bin", "size": 3072,   "sha256": "431cc11c14adfb428e5045275b375355627eb96245a15eceb47b96a8a1ebe932"},
+    {"offset": 65536, "file": "firmware.bin",   "size": 403840, "sha256": "6efa850bc4a25855f46a8004fca95053a6f1e3b6a0d604b244e07c511b7d1f1c"}
+  ]
+}

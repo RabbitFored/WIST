@@ -10,6 +10,13 @@ void setup() {
     Serial.println("\n--- W.I.S.T. INTERNAL I2C DIAGNOSTIC ---");
 
     Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL);
+
+    // Hardware Power Sequencing: Activate the TCA9554 IO Expander to wake sleeping peripherals
+    Wire.beginTransmission(0x20); // Talk to IO Expander
+    Wire.write(0x01);             // Output Register
+    Wire.write(0xFF);             // Power EVERY component to HIGH
+    Wire.endTransmission();
+    delay(100);                   // Give the touch screen 100ms to boot up
 }
 
 void loop() {

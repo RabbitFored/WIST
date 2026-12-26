@@ -1,0 +1,7 @@
+# Name,     Type, SubType, Offset,   Size, Flags
+# Factory-only, non-OTA layout matching WIST P0.1 baseline.
+# boot_app0.bin MUST be excluded (0xE000 overlaps the tail of nvs at 0x9000..0xEFFF).
+nvs,        data,   nvs,      0x9000,       0x6000,
+factory,    app,    factory,  0x10000,      3M,
+flash_test, data,   fat,      ,             528K,
+model,      data,   spiffs,   ,             5900K,
