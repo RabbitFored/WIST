@@ -235,6 +235,75 @@ impl QspiBus {
         self.cs_high();
         res
     }
+
+    /// Streams a rectangular sub-region from a row-major big-endian RGB565
+    /// framebuffer straight through `self.dma_buf` (zero extra stack or heap).
+    pub fn write_region_qio(
+        &mut self,
+        fb_be: &[u8],
+        fb_width: usize,
+        x: usize,
+        y: usize,
+        w: usize,
+        h: usize,
+    ) -> Result<()> {
+        if w == 0 || h == 0 {
+            return Ok(());
+        }
+        let row_bytes = w * 2;
+        let stride = fb_width * 2;
+        let max_rows_per_chunk = (DMA_CHUNK_BYTES / row_bytes).max(1);
+        let mut row = 0usize;
+        let mut first = true;
+        self.cs_low();
+
+        let res = (|| {
+            while row < h {
+                let rows_this_chunk = (h - row).min(max_rows_per_chunk);
+                let chunk_len = rows_this_chunk * row_bytes;
+                unsafe {
+                    for r in 0..rows_this_chunk {
+                        let src_off = (y + row + r) * stride + x * 2;
+                        let dst_off = r * row_bytes;
+                        ptr::copy_nonoverlapping(
+                            fb_be.as_ptr().add(src_off),
+                            self.dma_buf.add(dst_off),
+                            row_bytes,
+                        );
+                    }
+                }
+
+                let mut ext: sys::spi_transaction_ext_t = unsafe { mem::zeroed() };
+                if first {
+                    ext.base.flags = sys::SPI_TRANS_MODE_QIO;
+                    ext.base.cmd = CMD_WRITE_PIXELS;
+                    ext.base.addr = ADDR_RAMWR_STREAM;
+                    first = false;
+                } else {
+                    ext.base.flags = sys::SPI_TRANS_MODE_QIO
+                        | sys::SPI_TRANS_VARIABLE_CMD
+                        | sys::SPI_TRANS_VARIABLE_ADDR
+                        | sys::SPI_TRANS_VARIABLE_DUMMY;
+                    ext.command_bits = 0;
+                    ext.address_bits = 0;
+                    ext.dummy_bits = 0;
+                }
+                ext.base.__bindgen_anon_1.tx_buffer = self.dma_buf as *const c_void;
+                ext.base.length = chunk_len * 8;
+
+                let trans_ptr = &mut ext.base as *mut sys::spi_transaction_t;
+                let err = unsafe { sys::spi_device_polling_transmit(self.handle, trans_ptr) };
+                if err != sys::ESP_OK {
+                    return Err(WistError::from_esp_err("spi_device_polling_transmit(region)", err));
+                }
+                row += rows_this_chunk;
+            }
+            Ok(())
+        })();
+
+        self.cs_high();
+        res
+    }
 }
 
 impl Drop for QspiBus {

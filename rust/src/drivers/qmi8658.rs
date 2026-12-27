@@ -70,6 +70,36 @@ pub fn read_snapshot(bus: &mut I2cBus<'_>) -> Result<Qmi8658Snapshot> {
     })
 }
 
+/// Safely enables QMI8658 accelerometer only (`±4g`, `~62.5 Hz`, low-power).
+/// Leaves gyroscope off to conserve battery.
+pub fn enable_accel(bus: &mut I2cBus<'_>) -> Result<()> {
+    let addr = i2c_addr::QMI8658;
+    let who = bus.read_reg(addr, REG_WHO_AM_I)?;
+    if who != EXPECTED_WHO_AM_I {
+        return Err(WistError::DeviceIdMismatch {
+            device: "QMI8658",
+            addr,
+            expected: EXPECTED_WHO_AM_I,
+            actual: who,
+        });
+    }
+    // CTRL2: aFS = ±4g (0b001 << 4 = 0x10), aODR = 62.5 Hz (0b0111 = 0x07) -> 0x17
+    bus.write_reg(addr, REG_CTRL2, 0x17)?;
+    // CTRL7: enable accelerometer (bit 0 = 1)
+    bus.write_reg(addr, REG_CTRL7, 0x01)?;
+    Ok(())
+}
+
+/// Reads accelerometer in units of `g` (assuming `±4g` range => 8192 LSB/g).
+pub fn read_accel_g(bus: &mut I2cBus<'_>) -> Result<[f32; 3]> {
+    let mut raw = [0u8; 6];
+    bus.read_regs(i2c_addr::QMI8658, REG_AX_L, &mut raw)?;
+    let ax = i16::from_le_bytes([raw[0], raw[1]]) as f32 / 8192.0;
+    let ay = i16::from_le_bytes([raw[2], raw[3]]) as f32 / 8192.0;
+    let az = i16::from_le_bytes([raw[4], raw[5]]) as f32 / 8192.0;
+    Ok([ax, ay, az])
+}
+
 pub fn print_diagnostics(bus: &mut I2cBus<'_>) {
     match read_snapshot(bus) {
         Ok(s) => {

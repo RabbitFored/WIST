@@ -207,6 +207,41 @@ impl Spd2010Display {
         self.set_window(x, y, w, h)?;
         self.qspi.write_pixels_qio(&buf[..px_count * 2])
     }
+
+    /// Streams an arbitrary rectangular region from `fb` over QSPI using the
+    /// existing 16 KB internal DMA staging buffer (zero extra stack or RAM).
+    pub fn blit_region(
+        &mut self,
+        x: u16,
+        y: u16,
+        w: u16,
+        h: u16,
+        fb: &Framebuffer,
+    ) -> Result<u64> {
+        if w == 0
+            || h == 0
+            || (x as usize) + (w as usize) > fb.width
+            || (y as usize) + (h as usize) > fb.height
+        {
+            return Err(WistError::Display {
+                detail: "region blit out of bounds",
+            });
+        }
+        if x == 0 && y == 0 && w as usize == fb.width && h as usize == fb.height {
+            return self.flush_framebuffer(fb);
+        }
+        let t0 = diagnostics::uptime_ms();
+        self.set_window(x, y, w, h)?;
+        self.qspi.write_region_qio(
+            fb.as_bytes(),
+            fb.width,
+            x as usize,
+            y as usize,
+            w as usize,
+            h as usize,
+        )?;
+        Ok(diagnostics::uptime_ms().saturating_sub(t0))
+    }
 }
 
 fn init_backlight_pwm(gpio: i32) -> Result<()> {

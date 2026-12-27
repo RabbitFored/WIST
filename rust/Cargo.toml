@@ -1,10 +1,10 @@
 [package]
 name = "wist-os"
-version = "0.4.0"
+version = "1.0.0"
 edition = "2021"
 resolver = "2"
 rust-version = "1.82"
-description = "W.I.S.T. OS P0.4-Rust — First Touch (SPD2010) for ESP32-S3"
+description = "W.I.S.T. OS v1.0.0 — Full Watch OS (Display, Touch, RTC, IMU, Battery, Audio, Wi-Fi Radar, NVS)"
 license = "MPL-2.0"
 
 [profile.release]
@@ -27,3 +27,6 @@ libc = { version = "=0.2.189", default-features = false }
 
 [build-dependencies]
 embuild = { version = "=0.33.7" }
+
+[[package.metadata.esp-idf-sys.extra_components]]
+component_dirs = ["components/wist_io"]

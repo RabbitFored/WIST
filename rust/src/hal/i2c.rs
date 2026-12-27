@@ -74,6 +74,15 @@ impl<'d> I2cBus<'d> {
             })
     }
 
+    /// Writes a starting register address followed by consecutive register values.
+    pub fn write_regs(&mut self, addr: u8, frame: &[u8]) -> Result<()> {
+        self.driver.write(addr, frame, self.timeout()).map_err(|_| WistError::I2c {
+            op: "write_regs",
+            addr,
+            detail: "no ACK or timeout",
+        })
+    }
+
     /// Writes a 16-bit big-endian command/register address followed by `data`
     /// in a single STOP-terminated transaction (used by SPD2010 TDDI).
     pub fn write_reg16(&mut self, addr: u8, reg: u16, data: &[u8]) -> Result<()> {

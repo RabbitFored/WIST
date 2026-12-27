@@ -1,4 +1,7 @@
+pub mod antialias;
+pub mod typography;
 pub mod color;
+pub mod dirty;
 pub mod font5x7;
 pub mod primitives;
 
@@ -65,6 +68,28 @@ impl Framebuffer {
             *self.buf.add(idx) = hi;
             *self.buf.add(idx + 1) = lo;
         }
+    }
+
+    /// Blend a 0..15 coverage value in the framebuffer's native RGB565 channels.
+    #[inline]
+    pub fn blend_pixel(&mut self, x: i32, y: i32, color: Rgb565, alpha: u8) {
+        if alpha == 0 || x as usize >= self.width || y as usize >= self.height {
+            return;
+        }
+        if alpha >= 15 {
+            self.set_pixel(x, y, color);
+            return;
+        }
+        let offset = (y as usize * self.width + x as usize) * 2;
+        let bytes = self.as_bytes();
+        let bg = u16::from_be_bytes([bytes[offset], bytes[offset + 1]]);
+        let a = u16::from(alpha);
+        let mix = |shift: u32, mask: u16| {
+            let src = (color.0 >> shift) & mask;
+            let dst = (bg >> shift) & mask;
+            ((src * a + dst * (15 - a) + 7) / 15) << shift
+        };
+        self.set_pixel(x, y, Rgb565(mix(11, 31) | mix(5, 63) | mix(0, 31)));
     }
 
     pub fn clear(&mut self, color: Rgb565) {

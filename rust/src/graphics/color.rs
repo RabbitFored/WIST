@@ -25,5 +25,8 @@ impl Rgb565 {
     pub const YELLOW: Self = Self(0xFFE0);
     pub const MAGENTA: Self = Self(0xF81F);
     pub const DARK_GREY: Self = Self::from_rgb(48, 48, 56);
+    pub const SURFACE: Self = Self::from_rgb(24, 28, 36);
+    pub const SURFACE_ALT: Self = Self::from_rgb(34, 40, 52);
+    pub const MUTED: Self = Self::from_rgb(130, 140, 158);
     pub const AMBER: Self = Self::from_rgb(255, 168, 0);
 }

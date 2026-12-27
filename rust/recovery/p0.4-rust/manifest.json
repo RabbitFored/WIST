@@ -1,0 +1,61 @@
+{
+  "milestone": "P0.4-Rust",
+  "version": "0.4.0",
+  "git_commit": "547ff84e86cb9893040863d2547357f1a861c98a",
+  "archived_utc": "2026-12-26T15:50:23Z",
+  "bundle_id": "fca1e17cfba3188d2b2917356f49f89d1f0df5701ce98284bf1886799525cf1c",
+  "deployment_id": "754247af-0746-42e8-9bbc-01f1df1f77a6",
+  "readback_verified": true,
+  "visual_verified": true,
+  "stability_verified": true,
+  "flash_header_policy": "keep",
+  "images": [
+    {
+      "file": "bootloader.bin",
+      "offset": 0,
+      "offset_hex": "0x0",
+      "size": 20480,
+      "sha256": "d4682c0ca9abb09279896e7b7d6655063f920801af1df0539119dafd89d25586"
+    },
+    {
+      "file": "partitions.bin",
+      "offset": 32768,
+      "offset_hex": "0x8000",
+      "size": 3072,
+      "sha256": "431cc11c14adfb428e5045275b375355627eb96245a15eceb47b96a8a1ebe932"
+    },
+    {
+      "file": "firmware.bin",
+      "offset": 65536,
+      "offset_hex": "0x10000",
+      "size": 504208,
+      "sha256": "fbf9709bf54100286729321991039f00a37a495610021d6e6a20790892b48c93"
+    }
+  ],
+  "acceptance": {
+    "cli_closeout": {
+      "passed": "6/6",
+      "note": "All 6 commands returned framed @WIST CMD BEGIN .. @WIST CMD END status=ok",
+      "supervisor_version": "0.17.0",
+      "log_file": "cli_closeout.json"
+    },
+    "touch_verified": {
+      "ready": true,
+      "tp_rst": false,
+      "down_up_symmetry": "4/4",
+      "move_events": 87,
+      "phantom_events_two_60s_windows": 0,
+      "bad_pkt": 0
+    },
+    "soak_prior_handoff": {
+      "duration_s": 239.8,
+      "heartbeats": "238/238",
+      "summaries": "4/4",
+      "drift": 0,
+      "heap_delta": 0,
+      "internal_delta": 0,
+      "psram_delta": 0,
+      "main_hwm_bytes": 4620
+    }
+  }
+}

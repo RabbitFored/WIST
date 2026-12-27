@@ -1,0 +1,118 @@
+{
+  "health": {
+    "instance": "bfd16ae39fd34b9a9340d6ddbf8f9d2d",
+    "flash_enabled": false,
+    "supervisor_version": "0.17.0"
+  },
+  "timestamp_utc": "2026-12-26T15:50:04Z",
+  "results": [
+    {
+      "cmd": "help",
+      "http": 200,
+      "body": {
+        "device_id": "66a7d9570a1c0f9534eac1d9efff60b1",
+        "command": "help",
+        "write_attempted": true,
+        "write_complete": true,
+        "seconds": 8,
+        "elapsed_seconds": 8.267,
+        "bytes_received": 1024,
+        "truncated": false,
+        "error": null,
+        "output": "[HEARTBEAT #1646] uptime=1647s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n@WIST CMD BEGIN cmd=help id=- proto=1\r\nCommands (read-only): help | info | mem | psram | i2c | diag\r\nOptional correlation: '<cmd> #<id>' or 'id=<id> <cmd>' (alnum, '-', '_')\r\n@WIST CMD END cmd=help id=- status=ok\r\n[HEARTBEAT #1647] uptime=1648s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1648] uptime=1649s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1649] uptime=1650s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1650] uptime=1651s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1651] uptime=1652s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1652] uptime=1653s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1653] uptime=1654s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1654] uptime=1655s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n",
+        "response_verified": false,
+        "scope": "Unframed serial observation; may include buffered logs and heartbeats. No command acknowledgement or execution proof. Never retry automatically."
+      }
+    },
+    {
+      "cmd": "info",
+      "http": 200,
+      "body": {
+        "device_id": "66a7d9570a1c0f9534eac1d9efff60b1",
+        "command": "info",
+        "write_attempted": true,
+        "write_complete": true,
+        "seconds": 8,
+        "elapsed_seconds": 8.337,
+        "bytes_received": 1524,
+        "truncated": false,
+        "error": null,
+        "output": "@WIST CMD BEGIN cmd=info id=- proto=1\r\n\r\n========================================\r\n  W.I.S.T. OS P0.4-Rust (v0.4.0)\r\n========================================\r\nBuild          : wist-os (release, xtensa-esp32s3-espidf)\r\nBoot status    : OK (reset_reason=POWERON, uptime=1661383ms)\r\nChip           : ESP32-S3 rev 2 (2 cores @ 160 MHz)\r\nChip ID (MAC)  : 1C:DB:D4:48:E7:E0\r\nESP-IDF        : v5.5.6\r\nFlash          : 16777216 bytes (16.00 MB)\r\nPSRAM          : OK (8388608 bytes total, 8041908 bytes free, verified 4096B R/W)\r\nHeap           : 8383216 bytes free, 8378756 bytes min free (341308 bytes internal free)\r\nStack HWM      : 4172 bytes free (main task)\r\nPeripherals    : Read-only I2C + SPD2010 display + SPD2010 touch\r\n========================================\r\n@WIST CMD END cmd=info id=- status=ok\r\n[HEARTBEAT #1660] uptime=1661s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1661] uptime=1662s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1662] uptime=1663s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1663] uptime=1664s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1664] uptime=1665s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1665] uptime=1666s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1666] uptime=1667s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1667] uptime=1668s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n",
+        "response_verified": false,
+        "scope": "Unframed serial observation; may include buffered logs and heartbeats. No command acknowledgement or execution proof. Never retry automatically."
+      }
+    },
+    {
+      "cmd": "mem",
+      "http": 200,
+      "body": {
+        "device_id": "66a7d9570a1c0f9534eac1d9efff60b1",
+        "command": "mem",
+        "write_attempted": true,
+        "write_complete": true,
+        "seconds": 8,
+        "elapsed_seconds": 8.368,
+        "bytes_received": 994,
+        "truncated": false,
+        "error": null,
+        "output": "@WIST CMD BEGIN cmd=mem id=- proto=1\r\nMEM: heap_free=8383216 heap_min_free=8378756 internal_free=341308 psram_total=8388608 psram_free=8041908\r\nSTACK: main_hwm=4172B | USB_TX: written=57850B short=0 fail=1404 drop_lines=1404 conn=true\r\n@WIST CMD END cmd=mem id=- status=ok\r\n[HEARTBEAT #1671] uptime=1672s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1672] uptime=1673s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1673] uptime=1674s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1674] uptime=1675s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1675] uptime=1676s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1676] uptime=1677s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1677] uptime=1678s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1678] uptime=1679s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n",
+        "response_verified": false,
+        "scope": "Unframed serial observation; may include buffered logs and heartbeats. No command acknowledgement or execution proof. Never retry automatically."
+      }
+    },
+    {
+      "cmd": "psram",
+      "http": 200,
+      "body": {
+        "device_id": "66a7d9570a1c0f9534eac1d9efff60b1",
+        "command": "psram",
+        "write_attempted": true,
+        "write_complete": true,
+        "seconds": 8,
+        "elapsed_seconds": 8.36,
+        "bytes_received": 1867,
+        "truncated": false,
+        "error": null,
+        "output": "[HEARTBEAT #1680] uptime=1681s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n@WIST SUMMARY BEGIN fw=0.4.0 uptime=1681s\r\nChip: ESP32-S3 rev 2 (2c @ 160MHz) MAC=1C:DB:D4:48:E7:E0 reset=POWERON flash=16777216B\r\nMEM: heap_free=8383116 heap_min_free=8378756 internal_free=341208 psram_total=8388608 psram_free=8041908\r\nSTACK: main_hwm=4172B | USB_TX: written=58986B short=0 fail=1404 drop_lines=1404 conn=true\r\nPSRAM verify (cached): OK (4096B R/W)\r\nI2C cached addresses (3): 0x20, 0x51, 0x6B\r\nDISPLAY: SPD2010 412x412 init_ms=500 patterns=9 avg_flush_ms=24 last_flush_ms=24\r\nTOUCH: ready=true tp_rst=false fw=0x06F5BBEB/0x40B7 irqs=3274 events=17 errs=6 bad_pkt=0 acks=17 last=(7,189)\r\nTCA9554 (0x20) : INPUT=0xFF OUTPUT=0xFF POLARITY=0x00 CONFIG=0xFB\r\nPCF85063 (0x51): 2000-01-01 00:31:22 (wd=6 os_lost=true ctrl1=0x00 ctrl2=0x00)\r\nQMI8658 (0x6B) : WHO_AM_I=0x05 REV=0x7C CTRL1=0x20 CTRL2=0x00 CTRL3=0x00 CTRL7=0x00\r\n                  sensors currently disabled (read-only mode)\r\n@WIST SUMMARY END status=ok\r\n@WIST CMD BEGIN cmd=psram id=- proto=1\r\nPSRAM verify: OK (4096 B R/W pattern verified)\r\n@WIST CMD END cmd=psram id=- status=ok\r\n[HEARTBEAT #1681] uptime=1682s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1682] uptime=1683s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1683] uptime=1684s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1684] uptime=1685s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1685] uptime=1686s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1686] uptime=1687s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1687] uptime=1688s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1688] uptime=1689s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n",
+        "response_verified": false,
+        "scope": "Unframed serial observation; may include buffered logs and heartbeats. No command acknowledgement or execution proof. Never retry automatically."
+      }
+    },
+    {
+      "cmd": "i2c",
+      "http": 200,
+      "body": {
+        "device_id": "66a7d9570a1c0f9534eac1d9efff60b1",
+        "command": "i2c",
+        "write_attempted": true,
+        "write_complete": true,
+        "seconds": 8,
+        "elapsed_seconds": 8.216,
+        "bytes_received": 974,
+        "truncated": false,
+        "error": null,
+        "output": "@WIST CMD BEGIN cmd=i2c id=- proto=1\r\nI2C scan (SDA=11, SCL=10, 100 kHz): 4 device(s) found\r\n  - 0x20: TCA9554 (IO Expander)\r\n  - 0x51: PCF85063 (RTC)\r\n  - 0x53: SPD2010 (Touch TDDI)\r\n  - 0x6B: QMI8658 (6-axis IMU)\r\n@WIST CMD END cmd=i2c id=- status=ok\r\n[HEARTBEAT #1690] uptime=1691s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1691] uptime=1692s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1692] uptime=1693s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1693] uptime=1694s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1694] uptime=1695s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1695] uptime=1696s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1696] uptime=1697s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1697] uptime=1698s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n",
+        "response_verified": false,
+        "scope": "Unframed serial observation; may include buffered logs and heartbeats. No command acknowledgement or execution proof. Never retry automatically."
+      }
+    },
+    {
+      "cmd": "diag",
+      "http": 200,
+      "body": {
+        "device_id": "66a7d9570a1c0f9534eac1d9efff60b1",
+        "command": "diag",
+        "write_attempted": true,
+        "write_complete": true,
+        "seconds": 8,
+        "elapsed_seconds": 8.356,
+        "bytes_received": 1177,
+        "truncated": false,
+        "error": null,
+        "output": "@WIST CMD BEGIN cmd=diag id=- proto=1\r\n--- Onboard Peripheral Diagnostics (read-only) ---\r\nTCA9554 (0x20) : INPUT=0xFF OUTPUT=0xFF POLARITY=0x00 CONFIG=0xFB\r\nPCF85063 (0x51): 2000-01-01 00:31:44 (wd=6 os_lost=true ctrl1=0x00 ctrl2=0x00)\r\nQMI8658 (0x6B) : WHO_AM_I=0x05 REV=0x7C CTRL1=0x20 CTRL2=0x00 CTRL3=0x00 CTRL7=0x00\r\n                  sensors currently disabled (read-only mode)\r\nSPD2010 (0x53) : ACK (present)\r\n@WIST CMD END cmd=diag id=- status=ok\r\n[HEARTBEAT #1703] uptime=1704s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1704] uptime=1705s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1705] uptime=1706s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1706] uptime=1707s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1707] uptime=1708s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1708] uptime=1709s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1709] uptime=1710s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n[HEARTBEAT #1710] uptime=1711s heap_free=8383264 internal_free=341356 psram_free=8041908\r\n",
+        "response_verified": false,
+        "scope": "Unframed serial observation; may include buffered logs and heartbeats. No command acknowledgement or execution proof. Never retry automatically."
+      }
+    }
+  ]
+}
